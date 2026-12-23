@@ -13,5 +13,11 @@
 - Native first; every update save safe; field target is Proton on the desktop.
 - Exact-version gates: refuse any game build whose addresses were not verified.
 
+## Planned facet: environment (live world query)
+- marth, 2026-12-23: a runtime service that asks the loaded world, on the main thread with cached results: ground height and surface under a point, a ray against the collision world, navmesh reachability between two points, and the room and doorways around a point.
+- It is the in-game twin of the offline site extractor being built for Living Starfield (shared skill `site-extract`), sharing its engine-neutral rules, so it sees what is actually loaded: mod changes, generated sites and player-built outposts.
+- First client: Living Starfield, for placing site exteriors on real ground. Model: MFO's Skyrim calls (`SolidRayNow`, `GroundAtNow`, `PointSeenNow`, `NavWalk`). Skyrim Harbinger gets the same facet (MFO's side).
+- Engine work, tier A: Starfield's collision ray and ground calls are found and verified before use.
+
 ## First task (not started)
 1. Assessment, with Starfield MFO: which facets Skyrim's Harbinger has, which of them Starfield MFO and Living Starfield need, what Starfield adds (gunfire and powers, ships and crew, outposts, zero gravity), and which engine seats each would need. `Docs/ASSESSMENT.md`.
